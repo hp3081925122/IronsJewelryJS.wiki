@@ -95,7 +95,7 @@ IronsJewelryEvents.action(event => {
 
 ## 3. Jewelcrafting Output Hook (`IronsJewelryEvents.craftResult`)
 
-Bridges NeoForge's `SetupJewelcraftingResultEvent` directly into `server_scripts` (cancellable):
+Bridges NeoForge's `SetupJewelcraftingResultEvent` directly into `server_scripts` (server-side only, fires for non-empty outputs, cancellable):
 
 ```js
 IronsJewelryEvents.craftResult(event => {

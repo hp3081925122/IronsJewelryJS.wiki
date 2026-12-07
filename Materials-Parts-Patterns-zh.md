@@ -48,9 +48,9 @@ IronsJewelryEvents.register(event => {
 ### 常用方法
 
 - **原料绑定**：
-  - `.item(itemOrTag)` — 物品 ID（如 `'minecraft:echo_shard'`）或 `#标签`（如 `'#c:ingots/mythril'`）；传空字符串将禁用材料。
+  - `.item(itemOrTag)` — 物品 ID（如 `'minecraft:echo_shard'`）或 `#标签`（如 `'#c:ingots/mythril'`）；1.21.1 输出 `{"item"/"tag"}`、26.1.2 自动输出原生字符串格式；传空字符串将禁用材料。
   - `.tag(itemTag)` — 物品标签（无需手写 `#`，如 `'c:ingots/mythril'`）。
-  - `.ingredient(rawJson)` — 传入原版/NeoForge 自定义 Ingredient JSON 对象或数组。
+  - `.ingredient(rawJson)` — 传入原版/NeoForge 自定义 Ingredient JSON（26.1.2 下同时自动兼容旧脚本传入的单键 `{ item: '...' }` / `{ tag: '...' }` 写法）。
   - `.disable()` — 省略 `ingredient` 字段以禁用该材料。
 - **品质与调色板**：
   - `.quality(double)` — 基础品质系数（默认 `1.0`）。
@@ -133,7 +133,7 @@ IronsJewelryEvents.register(event => {
   - `.traderSellable()` -> `#irons_jewelry:trader_sellable`
   - `.wanderingTraderSellable()` -> `#irons_jewelry:wandering_trader_sellable_patterns`
   - `.patternTag(tagId)`
-- **译名与 JSON 补丁**：`.descriptionId(...)`、`.displayName(...)`、`.lang(...)`、`.mergeJson(...)`。
+- **译名与 JSON 补丁**：`.descriptionId(...)`、`.displayName(...)`（自动同步兜底生成 `<descriptionId>.item` 成品名称键）、`.itemDisplayName(enUs)` / `.itemDisplayName(langCode, format)`（自定义带 `%s` 材质占位符的成品命名格式，如 `'%s雷霆印戒'`）、`.lang(...)`、`.mergeJson(...)`。
 
 ### `PatternPartBuilder` 词条快捷方法
 

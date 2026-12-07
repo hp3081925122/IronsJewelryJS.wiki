@@ -2,20 +2,20 @@
 
 # Iron's Jewelry JS (`irons_jewelry_js`)
 
-**Iron's Jewelry JS** is a **KubeJS 7** addon for **Iron's Gems 'n Jewelry** on **Minecraft 1.21.1 (NeoForge)**.
+**Iron's Jewelry JS** is a **KubeJS** addon for **Iron's Gems 'n Jewelry** supporting **Minecraft 1.21.1 (NeoForge / KubeJS 7)** and **Minecraft 26.1.2 (NeoForge / KubeJS 8)**.
 
 It lets modpack developers declare materials, parts, patterns, tags, palettes, and translations directly in KubeJS scripts—and goes beyond pure datapacks by adding custom `JewelryType` items (new Curios slots), `/reload`-able JavaScript trigger actions, jewelcrafting output hooks, runtime item/unlock helpers, and full ProbeJS / VS Code IntelliSense support.
 
 ---
 
-## Requirements
+## Requirements & Supported Versions
 
-| Dependency | Version |
-|---|---|
-| Minecraft | `1.21.1` |
-| Loader | `NeoForge` |
-| KubeJS | `7` (`2101.7.x`) |
-| Iron's Gems 'n Jewelry | `1.21.1` (`2.x`) |
+| Minecraft | Loader | Java | KubeJS | Iron's Gems 'n Jewelry |
+|---|---|---|---|---|
+| `1.21.1` | `NeoForge` | `Java 21` | `KubeJS 7` (`2101.7.x`) | `1.21.1` (`2.x`) |
+| `26.1.2` | `NeoForge` | `Java 25` | `KubeJS 8` (`26.1.2-8.x`) | `26.1.2` (`2.x`) |
+
+> **26.1.2 Note**: Vanilla attribute IDs in Minecraft 26.1.2 drop the `generic.` prefix (e.g. use `'minecraft:movement_speed'` and `'minecraft:max_health'` instead of `'minecraft:generic.movement_speed'`). Material `.item()` / `.tag()` automatically output the matching format for each Minecraft version.
 
 ---
 
@@ -23,7 +23,7 @@ It lets modpack developers declare materials, parts, patterns, tags, palettes, a
 
 - **Declarative Data Registration (`IronsJewelryEvents.register` & `IronsJewelryEvents.serverData`)**
   - Define or override materials, parts, patterns, and material/pattern tags with fluent JavaScript builders.
-  - High-priority `AFTER_MODS` virtual datapack generation lets you override built-in `irons_jewelry` definitions and tweak balance live via `/reload`.
+  - High-priority `LAST` virtual datapack generation lets you override built-in `irons_jewelry` definitions and tweak balance live via `/reload`.
   - Optional `event.exportGeneratedJson(true)` writes generated JSONs into `kubejs/exported/irons_jewelry_js/` for easy inspection.
 - **Zero-Art Automatic 7×1 Palettes & Inline Localization**
   - Call `.color('#4fd1e8')` or `.paletteColors([...])` on a material to automatically generate a hue-shifted 7×1 palette PNG on the client—no manual image editing required.

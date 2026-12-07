@@ -2,20 +2,20 @@
 
 # Iron's Jewelry JS (`irons_jewelry_js`)
 
-**Iron's Jewelry JS** 是面向 **Minecraft 1.21.1（NeoForge）** 的 **Iron's Gems 'n Jewelry** **KubeJS 7** 附属模组。
+**Iron's Jewelry JS** 是面向 **Iron's Gems 'n Jewelry** 的 **KubeJS** 附属模组，完整支持 **Minecraft 1.21.1（NeoForge / KubeJS 7）** 与 **Minecraft 26.1.2（NeoForge / KubeJS 8）**。
 
 它不仅支持用声明式脚本快速编写材料、部件、图案、标签、自动调色板与多语言翻译，还突破了纯数据包的限制，提供自定义 `JewelryType` 饰品部位类型、可 `/reload` 热重载的 JS 自定义触发动作、珠宝工作台打造产出钩子、运行时饰品与图鉴工具以及完整的 ProbeJS / VS Code 智能补全支持。
 
 ---
 
-## 运行前置
+## 支持版本与运行前置
 
-| 依赖 | 版本 |
-|---|---|
-| Minecraft | `1.21.1` |
-| 加载器 | `NeoForge` |
-| KubeJS | `7`（`2101.7.x`） |
-| Iron's Gems 'n Jewelry | `1.21.1`（`2.x`） |
+| Minecraft | 加载器 | Java | KubeJS | Iron's Gems 'n Jewelry |
+|---|---|---|---|---|
+| `1.21.1` | `NeoForge` | `Java 21` | `KubeJS 7`（`2101.7.x`） | `1.21.1`（`2.x`） |
+| `26.1.2` | `NeoForge` | `Java 25` | `KubeJS 8`（`26.1.2-8.x`） | `26.1.2`（`2.x`） |
+
+> **26.1.2 提示**：Minecraft 26.1.2 的原版属性 ID 已去除 `generic.` 前缀（请写 `'minecraft:movement_speed'`、`'minecraft:max_health'` 等）。材料 `.item()` / `.tag()` 会按对应游戏版本自动输出兼容的 `ingredient` 格式。
 
 ---
 
@@ -23,7 +23,7 @@
 
 - **声明式数据包注册与覆写（`IronsJewelryEvents.register` 与 `IronsJewelryEvents.serverData`）**
   - 使用链式构建器声明或覆写材料、部件、图案及材料/图案标签池。
-  - 挂载于 `AFTER_MODS` 高优先级虚拟数据包阶段，可直接覆盖本体定义，并支持通过 `/reload` 实时热调数值与标签。
+  - 挂载于 `LAST` 最高优先级虚拟数据包阶段，可直接覆盖本体定义，并支持通过 `/reload` 实时热调数值与标签。
   - 可开启 `event.exportGeneratedJson(true)` 将最终生成的 JSON 同步导出到 `kubejs/exported/irons_jewelry_js/` 方便调试。
 - **免手绘自动 7×1 调色板与内联翻译**
   - 材料调用 `.color('#4fd1e8')` 或 `.paletteColors([...])` 即可在客户端自动生成色相偏移的 7×1 调色板贴图，无需单独作图。

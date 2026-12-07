@@ -25,7 +25,7 @@ StartupEvents.registry('item', event => {
 
 1. **Item Registration**: Registers a `CurioBaseItem` (max stack size `1`) bound to your specified `curioSlot`.
 2. **`JewelryType` Registration**: Registers a matching `irons_jewelry:jewelry_type` entry during NeoForge `RegisterEvent` (default ID equals the item ID, e.g. `mypack:bracelet`).
-3. **Dynamic Model**: Automatically generates `models/item/<path>.json` using `atlas_api:dynamic_model` (`handler: "irons_jewelry:jewelry"`), enabling live per-part palette rendering without manually creating model JSONs.
+3. **Dynamic Model**: Automatically generates the Atlas API dynamic jewelry model assets without manually creating JSONs (`models/item/<path>.json` on 1.21.1; both `items/<path>.json` with `type: "atlas_api:dynamic_model"` and `models/item/<path>.json` inheriting `irons_jewelry:item/builtin` on 26.1.2).
 4. **Curios Slot Tag**: Automatically emits `data/curios/tags/item/<curioSlot>.json` (`replace: false`) so the item is immediately equippable in that Curios slot.
 
 ---

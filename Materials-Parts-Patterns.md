@@ -48,9 +48,9 @@ IronsJewelryEvents.register(event => {
 ### Key Methods
 
 - **Ingredient**:
-  - `.item(itemOrTag)` — Item ID (e.g. `'minecraft:echo_shard'`) or `#tag` (e.g. `'#c:ingots/mythril'`). Empty string disables the material.
+  - `.item(itemOrTag)` — Item ID (e.g. `'minecraft:echo_shard'`) or `#tag` (e.g. `'#c:ingots/mythril'`). Automatically emits `{"item"/"tag"}` JSON on 1.21.1 and native string Ingredient format on 26.1.2. Empty string disables the material.
   - `.tag(itemTag)` — Item tag without leading `#` (e.g. `'c:ingots/mythril'`).
-  - `.ingredient(rawJson)` — Raw Minecraft/NeoForge Ingredient JSON object or array.
+  - `.ingredient(rawJson)` — Raw Minecraft/NeoForge Ingredient JSON (on 26.1.2, legacy single-key `{ item: '...' }` / `{ tag: '...' }` objects are automatically converted to native strings).
   - `.disable()` — Omit `ingredient` so the material is disabled.
 - **Quality & Palette**:
   - `.quality(double)` — Base quality multiplier (default `1.0`).
@@ -133,7 +133,7 @@ IronsJewelryEvents.register(event => {
   - `.traderSellable()` -> `#irons_jewelry:trader_sellable`
   - `.wanderingTraderSellable()` -> `#irons_jewelry:wandering_trader_sellable_patterns`
   - `.patternTag(tagId)`
-- **Localization & Raw Patching**: `.descriptionId(...)`, `.displayName(...)`, `.lang(...)`, `.mergeJson(...)`.
+- **Localization & Raw Patching**: `.descriptionId(...)`, `.displayName(...)` (automatically falls back to `<descriptionId>.item` for crafted item names), `.itemDisplayName(enUs)` / `.itemDisplayName(langCode, format)` (custom crafted item format string with `%s` material placeholder, e.g. `'%s Thunder Signet'`), `.lang(...)`, `.mergeJson(...)`.
 
 ### `PatternPartBuilder` Bonus Shortcuts
 

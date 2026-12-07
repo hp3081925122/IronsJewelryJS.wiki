@@ -95,7 +95,7 @@ IronsJewelryEvents.action(event => {
 
 ## 3. 珠宝工作台合成产出钩子（`IronsJewelryEvents.craftResult`）
 
-桥接本体的 `SetupJewelcraftingResultEvent` 到 `server_scripts`，支持修改产出或调用 `event.cancel()` 阻止打造：
+桥接本体的 `SetupJewelcraftingResultEvent` 到 `server_scripts`（仅服务端有效非空产出触发，支持修改产出或调用 `event.cancel()` 阻止打造）：
 
 ```js
 IronsJewelryEvents.craftResult(event => {
